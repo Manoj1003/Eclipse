@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ECLIPSE 3</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS — LIGHT (iPadOS Studio Paper) & DARK (Obsidian OLED)
+       ===================================================================== */
+    :root {
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Light Mode (Default) */
+      --bg-canvas: #F2F2F7;
+      --bg-vignette: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.75) 0%, rgba(242,242,247,0) 68%);
+      --grid-dot: rgba(60, 60, 67, 0.14);
+
+      --text-primary: #1C1C1E;
+      --text-secondary: rgba(60, 60, 67, 0.65);
+      --text-tertiary: rgba(60, 60, 67, 0.42);
+
+      /* Layered Liquid Glass */
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.78);
+      --glass-bg-hover: rgba(255, 255, 255, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-edge: rgba(0, 0, 0, 0.06);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -0.5px 0 rgba(0, 0, 0, 0.04);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.04);
+      --glass-shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      --seg-track: rgba(118, 118, 128, 0.12);
+      --seg-thumb: rgba(255, 255, 255, 0.96);
+      --seg-thumb-shadow: 0 3px 8px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+      --divider: rgba(60, 60, 67, 0.14);
+      --accent-green: #248A3D;
+      --accent-green-soft: rgba(52, 199, 89, 0.16);
+      --accent-red: #D70015;
+      --accent-red-soft: rgba(255, 59, 48, 0.14);
+      --accent-amber: #C93400;
+      --accent-amber-soft: rgba(255, 149, 0, 0.16);
+
+      --btn-solid-bg: #1C1C1E;
+      --btn-solid-text: #FFFFFF;
+      --btn-solid-hover: #2C2C2E;
+
+      --arena-ring: rgba(60, 60, 67, 0.12);
+      --dock-slot-stroke: rgba(60, 60, 67, 0.16);
+      --dock-slot-fill: rgba(255, 255, 255, 0.35);
+      --disc-outline-idle: rgba(255, 255, 255, 0.45);
+      --disc-outline-locked: rgba(255, 255, 255, 0.55);
+      --hint-color: rgba(28, 28, 30, 0.46);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #0A0A0C;
+      --bg-vignette: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.04) 0%, rgba(10,10,12,0) 65%);
+      --grid-dot: rgba(235, 235, 245, 0.11);
+
+      --text-primary: #F5F5F7;
+      --text-secondary: rgba(235, 235, 245, 0.62);
+      --text-tertiary: rgba(235, 235, 245, 0.38);
+
+      --glass-bg: rgba(28, 28, 30, 0.62);
+      --glass-bg-strong: rgba(34, 34, 38, 0.78);
+      --glass-bg-hover: rgba(48, 48, 52, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-edge: rgba(0, 0, 0, 0.45);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -0.5px 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+      --glass-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6), 0 4px 14px rgba(0, 0, 0, 0.35);
+
+      --seg-track: rgba(118, 118, 128, 0.24);
+      --seg-thumb: rgba(99, 99, 102, 0.65);
+      --seg-thumb-shadow: 0 3px 8px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+      --divider: rgba(235, 235, 245, 0.12);
+      --accent-green: #30D158;
+      --accent-green-soft: rgba(48, 209, 88, 0.18);
+      --accent-red: #FF453A;
+      --accent-red-soft: rgba(255, 69, 58, 0.18);
+      --accent-amber: #FF9F0A;
+      --accent-amber-soft: rgba(255, 159, 10, 0.2);
+
+      --btn-solid-bg: #F5F5F7;
+      --btn-solid-text: #0A0A0C;
+      --btn-solid-hover: #FFFFFF;
+
+      --arena-ring: rgba(235, 235, 245, 0.11);
+      --dock-slot-stroke: rgba(235, 235, 245, 0.14);
+      --dock-slot-fill: rgba(255, 255, 255, 0.03);
+      --disc-outline-idle: rgba(255, 255, 255, 0.26);
+      --disc-outline-locked: rgba(255, 255, 255, 0.36);
+      --hint-color: rgba(255, 214, 10, 0.65);
+    }
+
+    /* =====================================================================
+       BASE & RESET
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.4s var(--ease-spring), color 0.3s ease;
+    }
+
+    /* Tactile micro-dot drafting paper */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--bg-vignette);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ambient tinted aura directly beneath target */
+    #ambientGlow {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #glowOrb {
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: #FF2D55;
+      opacity: 0.14;
+      filter: blur(115px);
+      transform: translateY(-34px);
+      transition: background-color 0.4s ease, opacity 0.4s ease;
+    }
+    html[data-theme="dark"] #glowOrb {
+      opacity: 0.22;
+    }
+
+    /* Interactive Canvas */
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 10;
+      touch-action: none;
+      cursor: default;
+    }
+
+    /* =====================================================================
+       iPadOS LIQUID GLASS PRIMITIVES
+       ===================================================================== */
+    .glass-pill {
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), var(--glass-specular), 0 0 0 0.5px var(--glass-edge);
+      border-radius: 9999px;
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.22s var(--ease-spring);
+    }
+
+    .glass-card {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(34px) saturate(190%);
+      -webkit-backdrop-filter: blur(34px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow-lg), var(--glass-specular), 0 0 0 0.5px var(--glass-edge);
+      border-radius: 26px;
+      transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.32s var(--ease-spring),
+        opacity 0.24s ease;
+    }
+
+    /* Tactile Icon Glass Button */
+    .glass-icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease-bounce);
+    }
+    .glass-icon-btn:hover {
+      background: var(--seg-track);
+      color: var(--text-primary);
+    }
+    .glass-icon-btn:active {
+      transform: scale(0.92);
+    }
+    .glass-icon-btn.active {
+      background: var(--seg-thumb);
+      color: var(--text-primary);
+      box-shadow: var(--seg-thumb-shadow);
+    }
+    .glass-icon-btn.hint-active {
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+    }
+
+    /* Primary Pill Button */
+    .pill-btn-solid {
+      border: none;
+      border-radius: 9999px;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      padding: 8px 16px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.18s var(--ease-bounce), background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .pill-btn-solid:hover {
+      background: var(--btn-solid-hover);
+    }
+    .pill-btn-solid:active {
+      transform: scale(0.94);
+    }
+
+    .v-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--divider);
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       TOP FLOATING TOOLBAR
+       ===================================================================== */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-cluster {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      height: 46px;
+    }
+
+    /* Brand Mark */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 8px 0 6px;
+    }
+    .brand-glyph {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .brand-glyph-target {
+      position: absolute;
+      left: 1px;
+      top: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #FF2D55;
+      transition: background-color 0.3s ease;
+    }
+    .brand-glyph-cover {
+      position: absolute;
+      right: 1px;
+      top: 1px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #1C1C1E;
+      border: 1.5px solid var(--glass-bg-strong);
+      transition: background-color 0.3s ease;
+    }
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* Segmented Control (iPadOS style) */
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--seg-track);
+      padding: 3px;
+      border-radius: 9999px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 550;
+      letter-spacing: -0.01em;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.22s var(--ease-spring), box-shadow 0.22s ease, transform 0.16s var(--ease-bounce);
+    }
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+    .seg-btn:active {
+      transform: scale(0.95);
+    }
+    .seg-btn.active {
+      background: var(--seg-thumb);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--seg-thumb-shadow);
+    }
+
+    /* Telemetry Counter */
+    .stat-chip {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 0 8px 0 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .stat-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+      color: var(--text-primary);
+      font-size: 12.5px;
+    }
+
+    /* Theme Toggle Icon Swap */
+    #themeBtn .icon-moon { display: block; }
+    #themeBtn .icon-sun  { display: none; }
+    html[data-theme="dark"] #themeBtn .icon-moon { display: none; }
+    html[data-theme="dark"] #themeBtn .icon-sun  { display: block; }
+
+    /* =====================================================================
+       SUBTLE LIVE STATUS PILL
+       ===================================================================== */
+    #statusWrap {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .status-dot.drag {
+      background: var(--accent-amber);
+      box-shadow: 0 0 0 3px var(--accent-amber-soft);
+    }
+    .status-dot.win {
+      background: var(--accent-green);
+      box-shadow: 0 0 0 3px var(--accent-green-soft);
+    }
+    .status-dot.fail {
+      background: var(--accent-red);
+      box-shadow: 0 0 0 3px var(--accent-red-soft);
+    }
+
+    /* =====================================================================
+       COLOR STUDIO POPOVER (iPadOS Glass Sheet)
+       ===================================================================== */
+    #colorPopover {
+      position: fixed;
+      top: 72px;
+      right: 18px;
+      width: 278px;
+      padding: 18px;
+      z-index: 45;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      transform-origin: top right;
+      pointer-events: none;
+    }
+    #colorPopover.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .popover-title {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .control-group {
+      margin-bottom: 14px;
+    }
+    .control-group:last-of-type {
+      margin-bottom: 0;
+    }
+    .control-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      font-size: 11.5px;
+      font-weight: 550;
+      color: var(--text-secondary);
+    }
+    .hex-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10.5px;
+      color: var(--text-tertiary);
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease;
+    }
+    .swatch:hover {
+      transform: scale(1.1);
+    }
+    .swatch:active {
+      transform: scale(0.92);
+    }
+    .swatch.selected {
+      box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 3.5px var(--text-primary);
+    }
+
+    .custom-picker-wrap {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: conic-gradient(#FF2D55, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE, #FF2D55);
+      border: 2px solid var(--glass-border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-bounce);
+    }
+    .custom-picker-wrap:hover { transform: scale(1.1); }
+    .custom-picker-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 40px;
+      height: 40px;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    #contrastNotice {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      font-size: 11px;
+      font-weight: 550;
+      line-height: 1.35;
+    }
+    #contrastNotice.show {
+      display: block;
+    }
+
+    /* =====================================================================
+       RESULT FLOATING CARD
+       ===================================================================== */
+    #resultCardWrap {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px) scale(0.96);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s var(--ease-spring);
+    }
+    #resultCardWrap.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .result-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 14px 16px 14px 20px;
+      border-radius: 9999px;
+      min-width: 310px;
+      justify-content: space-between;
+    }
+    .result-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-headline {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .result-headline.win { color: var(--accent-green); }
+    .result-headline.fail { color: var(--accent-red); }
+    .result-metrics {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       BOTTOM FLOATING GLASS DOCK (Status Indicators)
+       ===================================================================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      height: 44px;
+    }
+    .disc-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      background: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .disc-chip .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-tertiary);
+      transition: background-color 0.25s ease;
+    }
+    .disc-chip.locked {
+      background: var(--seg-track);
+      color: var(--text-primary);
+    }
+    .disc-chip.locked .chip-dot {
+      background: var(--accent-amber);
+    }
+
+    /* =====================================================================
+       RESPONSIVE MOBILE / TABLET
+       ===================================================================== */
+    @media (max-width: 720px) {
+      .top-bar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .toolbar-cluster {
+        height: 42px;
+        padding: 4px 6px;
+      }
+      .seg-btn {
+        padding: 4px 9px;
+        font-size: 11px;
+      }
+      .stat-chip, .hide-mobile {
+        display: none;
+      }
+      #statusWrap {
+        top: 112px;
+      }
+      #colorPopover {
+        top: 110px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        transform-origin: top center;
+      }
+      .result-card {
+        min-width: 280px;
+        gap: 12px;
+        padding: 12px 14px 12px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Soft Halo -->
+  <div id="ambientGlow" aria-hidden="true">
+    <div id="glowOrb"></div>
+  </div>
+
+  <!-- Full-Viewport Precision Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- TOP FLOATING TOOLBAR -->
+  <header class="top-bar">
+    <!-- Left Cluster: Brand + Difficulty Segmented Control -->
+    <div class="toolbar-cluster glass-pill">
+      <div class="brand">
+        <div class="brand-glyph">
+          <span class="brand-glyph-target" id="glyphTarget"></span>
+          <span class="brand-glyph-cover" id="glyphCover"></span>
+        </div>
+        <span class="brand-name">ECLIPSE 3</span>
+      </div>
+
+      <div class="v-divider"></div>
+
+      <div class="segmented" role="group" aria-label="Difficulty">
+        <button class="seg-btn" data-diff="relaxed">Relaxed</button>
+        <button class="seg-btn active" data-diff="precision">Precision</button>
+        <button class="seg-btn" data-diff="master">Master</button>
+      </div>
+    </div>
+
+    <!-- Right Cluster: Attempts + Tools + Reset -->
+    <div class="toolbar-cluster glass-pill">
+      <div class="stat-chip">
+        <span>Tries</span>
+        <span class="stat-num" id="attemptCount">0</span>
+      </div>
+
+      <div class="v-divider hide-mobile"></div>
+
+      <!-- Light / Dark Theme Toggle -->
+      <button class="glass-icon-btn" id="themeBtn" title="Switch Light / Dark Mode" aria-label="Toggle Theme">
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4.5"/>
+          <line x1="12" y1="2.5" x2="12" y2="5"/>
+          <line x1="12" y1="19" x2="12" y2="21.5"/>
+          <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/>
+          <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/>
+          <line x1="2.5" y1="12" x2="5" y2="12"/>
+          <line x1="19" y1="12" x2="21.5" y2="12"/>
+          <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/>
+          <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/>
+        </svg>
+      </button>
+
+      <!-- Solution Hint Toggle -->
+      <button class="glass-icon-btn" id="hintBtn" title="Show Solution Guide" aria-label="Toggle Solution Hint">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18h6"/>
+          <path d="M10 22h4"/>
+          <path d="M12 2a7 7 0 0 0-4 12.74V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.26A7 7 0 0 0 12 2z"/>
+        </svg>
+      </button>
+
+      <!-- Color Studio Toggle -->
+      <button class="glass-icon-btn" id="colorBtn" title="Color Studio" aria-label="Open Color Studio">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="13.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="17.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="8.5" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="6.5" cy="12.5" r="1.2" fill="currentColor" stroke="none"/>
+          <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+        </svg>
+      </button>
+
+      <!-- Audio Mute Toggle -->
+      <button class="glass-icon-btn" id="soundBtn" title="Toggle Sound" aria-label="Toggle Sound">
+        <svg id="soundOnIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="soundOffIcon" style="display:none" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+
+      <div class="v-divider"></div>
+
+      <button class="pill-btn-solid" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <!-- LIVE STATUS PILL -->
+  <div id="statusWrap">
+    <div class="status-pill glass-pill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Drag Circle 1 onto the target</span>
+    </div>
+  </div>
+
+  <!-- COLOR STUDIO POPOVER -->
+  <aside id="colorPopover" class="glass-card" aria-label="Color Studio">
+    <div class="popover-header">
+      <span class="popover-title">Color Studio</span>
+      <button class="glass-icon-btn" id="closeColorBtn" style="width:28px;height:28px" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label-row">
+        <span>Target Circle</span>
+        <span class="hex-readout" id="targetHexLabel">#FF2D55</span>
+      </div>
+      <div class="swatch-row">
+        <button class="swatch selected" data-target="#FF2D55" style="background:#FF2D55" title="System Pink Red"></button>
+        <button class="swatch" data-target="#FF3B30" style="background:#FF3B30" title="Crimson Red"></button>
+        <button class="swatch" data-target="#FF9500" style="background:#FF9500" title="Amber Orange"></button>
+        <button class="swatch" data-target="#AF52DE" style="background:#AF52DE" title="Studio Violet"></button>
+        <div class="custom-picker-wrap" title="Custom Target Color">
+          <input type="color" id="targetColorPicker" value="#FF2D55" />
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <div class="control-label-row">
+        <span>Cover Discs</span>
+        <span class="hex-readout" id="coverHexLabel">#1C1C1E</span>
+      </div>
+      <div class="swatch-row">
+        <button class="swatch selected" data-cover="#1C1C1E" style="background:#1C1C1E" title="Deep Obsidian"></button>
+        <button class="swatch" data-cover="#2C2C2E" style="background:#2C2C2E" title="Graphite"></button>
+        <button class="swatch" data-cover="#1E3A5F" style="background:#1E3A5F" title="Midnight Blue"></button>
+        <button class="swatch" data-cover="#1C3D2E" style="background:#1C3D2E" title="Pine Ink"></button>
+        <div class="custom-picker-wrap" title="Custom Cover Color">
+          <input type="color" id="coverColorPicker" value="#1C1C1E" />
+        </div>
+      </div>
+    </div>
+
+    <div id="contrastNotice">Colors are very close — consider increasing contrast for clearer edges.</div>
+  </aside>
+
+  <!-- RESULT CARD -->
+  <div id="resultCardWrap">
+    <div class="result-card glass-pill">
+      <div>
+        <div class="result-headline win" id="resultHeadline">TOTAL ECLIPSE!</div>
+        <div class="result-metrics" id="resultMetrics">100.00% covered · 0 px exposed</div>
+      </div>
+      <button class="pill-btn-solid" id="resultActionBtn">Play Again</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM FLOATING GLASS DOCK -->
+  <footer class="bottom-dock glass-pill">
+    <div class="disc-chip" id="chip0"><span class="chip-dot"></span>Disc 1</div>
+    <div class="disc-chip" id="chip1"><span class="chip-dot"></span>Disc 2</div>
+    <div class="disc-chip" id="chip2"><span class="chip-dot"></span>Disc 3</div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // DOM REFERENCES
+      // =====================================================================
+      const htmlEl = document.documentElement;
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Offscreen validation canvas for pixel-accurate coverage detection
+      const valCanvas = document.createElement('canvas');
+      const valCtx = valCanvas.getContext('2d', { willReadFrequently: true });
+
+      const glowOrb = document.getElementById('glowOrb');
+      const glyphTarget = document.getElementById('glyphTarget');
+      const glyphCover = document.getElementById('glyphCover');
+      const attemptCountEl = document.getElementById('attemptCount');
+      const statusDot = document.getElementById('statusDot');
+      const statusText = document.getElementById('statusText');
+
+      const themeBtn = document.getElementById('themeBtn');
+      const hintBtn = document.getElementById('hintBtn');
+      const colorBtn = document.getElementById('colorBtn');
+      const closeColorBtn = document.getElementById('closeColorBtn');
+      const colorPopover = document.getElementById('colorPopover');
+      const soundBtn = document.getElementById('soundBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const targetColorPicker = document.getElementById('targetColorPicker');
+      const coverColorPicker = document.getElementById('coverColorPicker');
+      const targetHexLabel = document.getElementById('targetHexLabel');
+      const coverHexLabel = document.getElementById('coverHexLabel');
+      const contrastNotice = document.getElementById('contrastNotice');
+
+      const resultCardWrap = document.getElementById('resultCardWrap');
+      const resultHeadline = document.getElementById('resultHeadline');
+      const resultMetrics = document.getElementById('resultMetrics');
+      const resultActionBtn = document.getElementById('resultActionBtn');
+
+      // =====================================================================
+      // GEOMETRY CONFIG (All radii strictly above R * √3 / 2 = 103.923px)
+      // =====================================================================
+      const TARGET_RADIUS = 120;
+      const DIFFICULTIES = {
+        relaxed:   { label: 'Relaxed',   r: 114   },
+        precision: { label: 'Precision', r: 108   },
+        master:    { label: 'Master',    r: 105.5 }
+      };
+
+      // =====================================================================
+      // STATE
+      // =====================================================================
+      const state = {
+        theme: 'light',
+        width: window.innerWidth,
+        height: window.innerHeight,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        cx: window.innerWidth / 2,
+        cy: window.innerHeight / 2 - 40,
+        scale: 1,
+
+        targetRadius: TARGET_RADIUS,
+        difficulty: 'precision',
+        coverRadius: DIFFICULTIES.precision.r,
+
+        targetColor: '#FF2D55',
+        coverColor: '#1C1C1E',
+
+        showHint: false,
+        soundEnabled: true,
+        attempts: 0,
+
+        draggingIndex: null,
+        activePointerId: null,
+        dragOffsetX: 0,
+        dragOffsetY: 0,
+
+        verifying: false,
+        verifyTimer: null,
+        gameOver: false,
+        won: false,
+
+        exposedPoints: [],
+        particles: [],
+        pulsePhase: 0,
+
+        // Discs in logical coordinates relative to (cx, cy)
+        discs: [
+          { dx: -160, dy: 240, homeDx: -160, homeDy: 240, locked: false, lockAnim: 0 },
+          { dx: 0,    dy: 240, homeDx: 0,    homeDy: 240, locked: false, lockAnim: 0 },
+          { dx: 160,  dy: 240, homeDx: 160,  homeDy: 240, locked: false, lockAnim: 0 }
+        ]
+      };
+
+      // =====================================================================
+      // TASTEFUL WEB AUDIO API SYNTHESIS
+      // =====================================================================
+      let audioCtx = null;
+      function ensureAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playSound(kind) {
+        if (!state.soundEnabled) return;
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+
+        try {
+          if (kind === 'pickup') {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(340, now);
+            o.frequency.exponentialRampToValueAtTime(520, now + 0.05);
+            g.gain.setValueAtTime(0.055, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            o.connect(g); g.connect(ac.destination);
+            o.start(now); o.stop(now + 0.07);
+          } else if (kind === 'return') {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(260, now);
+            o.frequency.exponentialRampToValueAtTime(175, now + 0.07);
+            g.gain.setValueAtTime(0.045, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            o.connect(g); g.connect(ac.destination);
+            o.start(now); o.stop(now + 0.085);
+          } else if (kind === 'lock') {
+            // Crisp glass-latch double transient
+            const o1 = ac.createOscillator();
+            const o2 = ac.createOscillator();
+            const g = ac.createGain();
+            o1.type = 'triangle';
+            o2.type = 'sine';
+            o1.frequency.setValueAtTime(220, now);
+            o1.frequency.exponentialRampToValueAtTime(88, now + 0.075);
+            o2.frequency.setValueAtTime(920, now);
+            o2.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+            g.gain.setValueAtTime(0.085, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+            o1.connect(g); o2.connect(g); g.connect(ac.destination);
+            o1.start(now); o2.start(now);
+            o1.stop(now + 0.1); o2.stop(now + 0.06);
+          } else if (kind === 'win') {
+            // Warm studio chord
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const o = ac.createOscillator();
+              const g = ac.createGain();
+              o.type = 'sine';
+              o.frequency.setValueAtTime(freq, now + i * 0.075);
+              g.gain.setValueAtTime(0.065, now + i * 0.075);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.65);
+              o.connect(g); g.connect(ac.destination);
+              o.start(now + i * 0.075); o.stop(now + i * 0.075 + 0.68);
+            });
+          } else if (kind === 'fail') {
+            const o = ac.createOscillator();
+            const g = ac.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(165, now);
+            o.frequency.exponentialRampToValueAtTime(98, now + 0.24);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            o.connect(g); g.connect(ac.destination);
+            o.start(now); o.stop(now + 0.3);
+          }
+        } catch (_) {}
+      }
+
+      // =====================================================================
+      // RESPONSIVE LAYOUT & COORDINATE MAPPING
+      // =====================================================================
+      function updateDockHomes() {
+        const logicalH = state.height / state.scale;
+        const logicalW = state.width / state.scale;
+        const cyLogical = state.cy / state.scale;
+
+        const maxBottomY = (logicalH - cyLogical) - state.coverRadius - 78;
+        const preferredY = state.targetRadius + state.coverRadius + 28;
+        const dockY = Math.min(preferredY, Math.max(state.targetRadius + 108, maxBottomY));
+        const spread = Math.min(242, Math.max(122, logicalW * 0.30));
+
+        state.discs[0].homeDx = -spread;
+        state.discs[0].homeDy = dockY;
+        state.discs[1].homeDx = 0;
+        state.discs[1].homeDy = dockY;
+        state.discs[2].homeDx = spread;
+        state.discs[2].homeDy = dockY;
+
+        state.discs.forEach((d, idx) => {
+          if (!d.locked && state.draggingIndex !== idx) {
+            d.dx = d.homeDx;
+            d.dy = d.homeDy;
+          }
+        });
+      }
+
+      function resizeCanvas() {
+        state.width = window.innerWidth;
+        state.height = window.innerHeight;
+        state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(state.width * state.dpr);
+        canvas.height = Math.floor(state.height * state.dpr);
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+        const minDim = Math.min(state.width, state.height);
+        state.scale = minDim < 620 ? Math.max(0.56, minDim / 640) : 1;
+
+        state.cx = state.width / 2;
+        const topSafe = state.width < 720 ? 156 : 122;
+        state.cy = Math.max(topSafe + state.targetRadius * state.scale, state.height * 0.405);
+
+        updateDockHomes();
+      }
+
+      function toScreen(dx, dy) {
+        return {
+          x: state.cx + dx * state.scale,
+          y: state.cy + dy * state.scale
+        };
+      }
+
+      function toLogical(sx, sy) {
+        return {
+          dx: (sx - state.cx) / state.scale,
+          dy: (sy - state.cy) / state.scale
+        };
+      }
+
+      // =====================================================================
+      // CSS TOKEN READER (Syncs Canvas drawing with Light/Dark theme)
+      // =====================================================================
+      function readThemeTokens() {
+        const cs = getComputedStyle(htmlEl);
+        return {
+          arenaRing: cs.getPropertyValue('--arena-ring').trim(),
+          dockStroke: cs.getPropertyValue('--dock-slot-stroke').trim(),
+          dockFill: cs.getPropertyValue('--dock-slot-fill').trim(),
+          discOutlineIdle: cs.getPropertyValue('--disc-outline-idle').trim(),
+          discOutlineLocked: cs.getPropertyValue('--disc-outline-locked').trim(),
+          hintColor: cs.getPropertyValue('--hint-color').trim(),
+          isDark: state.theme === 'dark'
+        };
+      }
+
+      // =====================================================================
+      // UI SYNC
+      // =====================================================================
+      function getLockedCount() {
+        return state.discs.reduce((sum, d) => sum + (d.locked ? 1 : 0), 0);
+      }
+
+      function updateUI() {
+        const locked = getLockedCount();
+        attemptCountEl.textContent = state.attempts;
+
+        state.discs.forEach((d, i) => {
+          const chip = document.getElementById(`chip${i}`);
+          chip.classList.toggle('locked', d.locked);
+        });
+
+        if (state.draggingIndex !== null) {
+          const d = state.discs[state.draggingIndex];
+          const inside = Math.hypot(d.dx, d.dy) < state.targetRadius + state.coverRadius * 0.92;
+          statusDot.className = 'status-dot drag';
+          statusText.textContent = inside ? 'Release to lock permanently' : 'Release to return to tray';
+        } else if (state.verifying) {
+          statusDot.className = 'status-dot drag';
+          statusText.textContent = 'Measuring coverage…';
+        } else if (state.won) {
+          statusDot.className = 'status-dot win';
+          statusText.textContent = 'Total Eclipse achieved';
+        } else if (state.gameOver) {
+          statusDot.className = 'status-dot fail';
+          statusText.textContent = 'Target exposed — try again';
+        } else {
+          statusDot.className = 'status-dot';
+          statusText.textContent = `Drag Circle ${locked + 1} onto the target`;
+        }
+      }
+
+      function showResultCard(won, pct, uncoveredCount) {
+        resultHeadline.textContent = won ? 'TOTAL ECLIPSE!' : 'EXPOSED!';
+        resultHeadline.className = `result-headline ${won ? 'win' : 'fail'}`;
+        resultMetrics.textContent = won
+          ? '100.00% covered · 0 px exposed'
+          : `${pct.toFixed(2)}% covered · ${uncoveredCount.toLocaleString()} px exposed`;
+        resultActionBtn.textContent = won ? 'Play Again' : 'Try Again';
+        resultCardWrap.classList.add('show');
+      }
+
+      function hideResultCard() {
+        resultCardWrap.classList.remove('show');
+      }
+
+      // =====================================================================
+      // RESET & VERIFICATION
+      // =====================================================================
+      function resetGame() {
+        if (state.verifyTimer) {
+          clearTimeout(state.verifyTimer);
+          state.verifyTimer = null;
+        }
+        state.verifying = false;
+        state.gameOver = false;
+        state.won = false;
+        state.draggingIndex = null;
+        state.activePointerId = null;
+        state.exposedPoints = [];
+        state.particles = [];
+
+        state.discs.forEach((d) => {
+          d.locked = false;
+          d.lockAnim = 0;
+        });
+
+        updateDockHomes();
+        hideResultCard();
+        updateUI();
+      }
+
+      function verifyCoverage() {
+        const R = state.targetRadius;
+        const r = state.coverRadius;
+        const pad = 6;
+        const size = (R + pad) * 2;
+        const mid = R + pad;
+
+        valCanvas.width = size;
+        valCanvas.height = size;
+
+        // Draw solid target circle
+        valCtx.globalCompositeOperation = 'source-over';
+        valCtx.clearRect(0, 0, size, size);
+        valCtx.fillStyle = '#FFFFFF';
+        valCtx.beginPath();
+        valCtx.arc(mid, mid, R, 0, Math.PI * 2);
+        valCtx.fill();
+
+        const before = valCtx.getImageData(0, 0, size, size).data;
+        let totalPixels = 0;
+        for (let i = 3; i < before.length; i += 4) {
+          if (before[i] > 128) totalPixels++;
+        }
+
+        // Subtract all 3 locked cover circles
+        valCtx.globalCompositeOperation = 'destination-out';
+        valCtx.fillStyle = '#000000';
+        for (const d of state.discs) {
+          valCtx.beginPath();
+          valCtx.arc(mid + d.dx, mid + d.dy, r, 0, Math.PI * 2);
+          valCtx.fill();
+        }
+
+        // Inspect remaining alpha inside target circle
+        const after = valCtx.getImageData(0, 0, size, size).data;
+        let uncoveredCount = 0;
+        const points = [];
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const idx = (y * size + x) * 4 + 3;
+            if (after[idx] > 128) {
+              uncoveredCount++;
+              if (x % 2 === 0 && y % 2 === 0 && points.length < 4500) {
+                points.push({ dx: x - mid, dy: y - mid });
+              }
+            }
+          }
+        }
+
+        const covered = Math.max(0, totalPixels - uncoveredCount);
+        const pct = totalPixels > 0 ? (covered / totalPixels) * 100 : 0;
+
+        state.verifying = false;
+        state.attempts += 1;
+
+        if (uncoveredCount === 0) {
+          state.won = true;
+          state.gameOver = false;
+          state.exposedPoints = [];
+          spawnVictoryRing();
+          playSound('win');
+          showResultCard(true, 100, 0);
+        } else {
+          state.won = false;
+          state.gameOver = true;
+          state.exposedPoints = points;
+          playSound('fail');
+          showResultCard(false, pct, uncoveredCount);
+        }
+
+        updateUI();
+      }
+
+      function spawnVictoryRing() {
+        state.particles = [];
+        const colors = ['#34C759', '#30D158', state.targetColor, '#FFD60A', state.theme === 'dark' ? '#FFFFFF' : '#1C1C1E'];
+        const count = 88;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.12;
+          const speed = 2.4 + Math.random() * 5.2;
+          state.particles.push({
+            x: state.cx + Math.cos(angle) * (state.targetRadius * state.scale * 0.3),
+            y: state.cy + Math.sin(angle) * (state.targetRadius * state.scale * 0.3),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.6,
+            size: 2.2 + Math.random() * 3.4,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.015,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      // =====================================================================
+      // POINTER INTERACTIONS (Mouse & Touch, DPR-safe CSS pixel coords)
+      // =====================================================================
+      function hitTestUnlockedDisc(sx, sy) {
+        const { dx, dy } = toLogical(sx, sy);
+        for (let i = state.discs.length - 1; i >= 0; i--) {
+          const d = state.discs[i];
+          if (!d.locked && Math.hypot(dx - d.dx, dy - d.dy) <= state.coverRadius) {
+            return i;
+          }
+        }
+        return null;
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (state.verifying || state.gameOver || state.won) return;
+        if (state.activePointerId !== null) return;
+
+        // Close popover smoothly if user interacts with canvas
+        if (colorPopover.classList.contains('open')) {
+          colorPopover.classList.remove('open');
+          colorBtn.classList.remove('active');
+        }
+
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const hit = hitTestUnlockedDisc(sx, sy);
+
+        if (hit !== null) {
+          const { dx, dy } = toLogical(sx, sy);
+          state.draggingIndex = hit;
+          state.activePointerId = e.pointerId;
+          state.dragOffsetX = state.discs[hit].dx - dx;
+          state.dragOffsetY = state.discs[hit].dy - dy;
+          canvas.style.cursor = 'grabbing';
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          playSound('pickup');
+          updateUI();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+
+        if (state.draggingIndex !== null && e.pointerId === state.activePointerId) {
+          const { dx, dy } = toLogical(sx, sy);
+          const disc = state.discs[state.draggingIndex];
+          disc.dx = dx + state.dragOffsetX;
+          disc.dy = dy + state.dragOffsetY;
+          updateUI();
+        } else if (!state.verifying && !state.gameOver && !state.won) {
+          canvas.style.cursor = hitTestUnlockedDisc(sx, sy) !== null ? 'grab' : 'default';
+        } else {
+          canvas.style.cursor = 'default';
+        }
+      });
+
+      function onPointerEnd(e) {
+        if (state.draggingIndex === null || e.pointerId !== state.activePointerId) return;
+
+        const idx = state.draggingIndex;
+        const disc = state.discs[idx];
+        state.draggingIndex = null;
+        state.activePointerId = null;
+        canvas.style.cursor = 'default';
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        const distFromCenter = Math.hypot(disc.dx, disc.dy);
+        const lockZone = state.targetRadius + state.coverRadius * 0.92;
+
+        if (distFromCenter < lockZone) {
+          disc.locked = true;
+          disc.lockAnim = 1;
+          playSound('lock');
+
+          if (getLockedCount() === 3) {
+            state.verifying = true;
+            updateUI();
+            state.verifyTimer = setTimeout(verifyCoverage, 380);
+          } else {
+            updateUI();
+          }
+        } else {
+          disc.dx = disc.homeDx;
+          disc.dy = disc.homeDy;
+          playSound('return');
+          updateUI();
+        }
+      }
+
+      canvas.addEventListener('pointerup', onPointerEnd);
+      canvas.addEventListener('pointercancel', onPointerEnd);
+
+      // =====================================================================
+      // COLOR HELPERS & CONTROLS
+      // =====================================================================
+      function hexToRgb(hex) {
+        const clean = hex.replace('#', '');
+        const n = parseInt(clean, 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+
+      function applyColors() {
+        glowOrb.style.background = state.targetColor;
+        glyphTarget.style.background = state.targetColor;
+        glyphCover.style.background = state.coverColor;
+
+        targetHexLabel.textContent = state.targetColor.toUpperCase();
+        coverHexLabel.textContent = state.coverColor.toUpperCase();
+        targetColorPicker.value = state.targetColor;
+        coverColorPicker.value = state.coverColor;
+
+        document.querySelectorAll('[data-target]').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.target.toUpperCase() === state.targetColor.toUpperCase());
+        });
+        document.querySelectorAll('[data-cover]').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.cover.toUpperCase() === state.coverColor.toUpperCase());
+        });
+
+        const a = hexToRgb(state.targetColor);
+        const b = hexToRgb(state.coverColor);
+        const dist = Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+        contrastNotice.classList.toggle('show', dist < 85);
+      }
+
+      themeBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        htmlEl.setAttribute('data-theme', state.theme);
+        playSound('pickup');
+      });
+
+      hintBtn.addEventListener('click', () => {
+        state.showHint = !state.showHint;
+        hintBtn.classList.toggle('hint-active', state.showHint);
+        playSound('pickup');
+      });
+
+      colorBtn.addEventListener('click', () => {
+        const open = colorPopover.classList.toggle('open');
+        colorBtn.classList.toggle('active', open);
+      });
+
+      closeColorBtn.addEventListener('click', () => {
+        colorPopover.classList.remove('open');
+        colorBtn.classList.remove('active');
+      });
+
+      soundBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        soundOnIcon.style.display = state.soundEnabled ? 'block' : 'none';
+        soundOffIcon.style.display = state.soundEnabled ? 'none' : 'block';
+        if (state.soundEnabled) playSound('pickup');
+      });
+
+      resetBtn.addEventListener('click', () => {
+        playSound('return');
+        resetGame();
+      });
+
+      resultActionBtn.addEventListener('click', () => {
+        playSound('pickup');
+        resetGame();
+      });
+
+      document.querySelectorAll('.seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const diff = btn.dataset.diff;
+          if (!DIFFICULTIES[diff]) return;
+          state.difficulty = diff;
+          state.coverRadius = DIFFICULTIES[diff].r;
+          document.querySelectorAll('.seg-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          resetGame();
+          playSound('pickup');
+        });
+      });
+
+      document.querySelectorAll('[data-target]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.targetColor = btn.dataset.target;
+          applyColors();
+        });
+      });
+      targetColorPicker.addEventListener('input', (e) => {
+        state.targetColor = e.target.value;
+        applyColors();
+      });
+
+      document.querySelectorAll('[data-cover]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.coverColor = btn.dataset.cover;
+          applyColors();
+        });
+      });
+      coverColorPicker.addEventListener('input', (e) => {
+        state.coverColor = e.target.value;
+        applyColors();
+      });
+
+      // =====================================================================
+      // 60FPS RENDER LOOP
+      // =====================================================================
+      function render() {
+        state.pulsePhase += 0.065;
+        ctx.clearRect(0, 0, state.width, state.height);
+
+        const t = readThemeTokens();
+        const s = state.scale;
+        const targetR = state.targetRadius * s;
+        const coverR = state.coverRadius * s;
+
+        // 1. Subtle Precision Drop-Zone Ring
+        ctx.save();
+        ctx.strokeStyle = t.arenaRing;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 8]);
+        ctx.beginPath();
+        ctx.arc(state.cx, state.cy, targetR + 32 * s, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Stationary Target Circle
+        ctx.save();
+        ctx.shadowColor = state.targetColor;
+        ctx.shadowBlur = t.isDark ? 38 : 26;
+        ctx.shadowOffsetY = t.isDark ? 0 : 10;
+        ctx.fillStyle = state.targetColor;
+        ctx.beginPath();
+        ctx.arc(state.cx, state.cy, targetR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Crisp hairline edge on target circle
+        ctx.save();
+        ctx.strokeStyle = t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.arc(state.cx, state.cy, targetR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Solution Hint Guide (Exact equilateral placement at R / 2)
+        if (state.showHint) {
+          const hintDist = (state.targetRadius / 2) * s;
+          const angles = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6];
+          ctx.save();
+          ctx.strokeStyle = t.hintColor;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 6]);
+          angles.forEach((ang) => {
+            const hx = state.cx + Math.cos(ang) * hintDist;
+            const hy = state.cy + Math.sin(ang) * hintDist;
+            ctx.beginPath();
+            ctx.arc(hx, hy, coverR, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = t.hintColor;
+            ctx.beginPath();
+            ctx.arc(hx, hy, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        }
+
+        // 4. Dock Staging Slots
+        state.discs.forEach((d) => {
+          const home = toScreen(d.homeDx, d.homeDy);
+          ctx.save();
+          ctx.fillStyle = t.dockFill;
+          ctx.strokeStyle = t.dockStroke;
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.arc(home.x, home.y, coverR * 0.94, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 5. Movable Cover Discs (dragged disc always on top)
+        const order = [0, 1, 2];
+        if (state.draggingIndex !== null) {
+          order.splice(order.indexOf(state.draggingIndex), 1);
+          order.push(state.draggingIndex);
+        }
+
+        order.forEach((idx) => {
+          const d = state.discs[idx];
+          const pos = toScreen(d.dx, d.dy);
+          const isDragging = state.draggingIndex === idx;
+          const drawR = isDragging ? coverR * 1.03 : coverR;
+
+          if (d.lockAnim > 0) {
+            d.lockAnim = Math.max(0, d.lockAnim - 0.042);
+          }
+
+          ctx.save();
+          ctx.shadowColor = isDragging
+            ? (t.isDark ? 'rgba(0,0,0,0.68)' : 'rgba(0,0,0,0.28)')
+            : (t.isDark ? 'rgba(0,0,0,0.45)' : 'rgba(0,0,0,0.18)');
+          ctx.shadowBlur = isDragging ? 32 : 16;
+          ctx.shadowOffsetY = isDragging ? 14 : 6;
+          ctx.fillStyle = state.coverColor;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, drawR, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Subtle bevel outline
+          ctx.save();
+          ctx.strokeStyle = isDragging
+            ? 'rgba(255,255,255,0.85)'
+            : d.locked
+              ? t.discOutlineLocked
+              : t.discOutlineIdle;
+          ctx.lineWidth = isDragging ? 1.8 : 1.1;
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, drawR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Crisp mechanical ripple ring on permanent lock
+          if (d.lockAnim > 0) {
+            ctx.strokeStyle = t.isDark
+              ? `rgba(255, 214, 10, ${d.lockAnim * 0.85})`
+              : `rgba(28, 28, 30, ${d.lockAnim * 0.55})`;
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.arc(pos.x, pos.y, drawR + (1 - d.lockAnim) * 26, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Minimal tactile center dot
+          ctx.fillStyle = isDragging
+            ? 'rgba(255,255,255,0.92)'
+            : d.locked
+              ? 'rgba(255,214,10,0.72)'
+              : 'rgba(255,255,255,0.34)';
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, isDragging ? 3 : 2.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 6. Pulsing Highlight on Exposed Pixels (Fail state)
+        if (state.gameOver && state.exposedPoints.length > 0) {
+          const pulse = 0.5 + 0.5 * Math.sin(state.pulsePhase * 1.6);
+          ctx.save();
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.42 + 0.52 * pulse})`;
+          ctx.shadowColor = state.targetColor;
+          ctx.shadowBlur = 10 + 10 * pulse;
+          for (let i = 0; i < state.exposedPoints.length; i++) {
+            const sp = toScreen(state.exposedPoints[i].dx, state.exposedPoints[i].dy);
+            ctx.fillRect(sp.x - 1.2, sp.y - 1.2, 2.4, 2.4);
+          }
+          ctx.restore();
+        }
+
+        // 7. Minimalist Victory Particles
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.085;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            state.particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // =====================================================================
+      // BOOTSTRAP
+      // =====================================================================
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      applyColors();
+      updateUI();
+      render();
+    })();
+  </script>
+</body>
+</html>
